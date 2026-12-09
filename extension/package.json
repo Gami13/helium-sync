@@ -1,0 +1,14 @@
+{
+  "name": "helium-sync-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/background.ts src/popup.ts --outdir . --target browser --format esm",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.312",
+    "typescript": "^5.8.0"
+  }
+}

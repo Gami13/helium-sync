@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helium Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="status-dot" id="statusDot" title="Sync status"></span>
+      <span class="brand-title">Helium Sync</span>
+      <span class="device-badge" id="deviceBadge">unconfigured</span>
+    </div>
+    <button class="btn-icon" id="syncNowBtn" title="Sync Now">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+        <path d="M16 16h5v5" />
+      </svg>
+      <span>Sync</span>
+    </button>
+  </header>
+
+  <nav class="tabs-nav" role="tablist">
+    <button class="tab-btn active" data-tab="tabs" role="tab" aria-selected="true">Tabs</button>
+    <button class="tab-btn" data-tab="extensions" role="tab" aria-selected="false">Extensions</button>
+    <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+  </nav>
+
+  <div class="banner error hidden" id="errorBanner"></div>
+
+  <main class="content">
+    <!-- TABS PANEL -->
+    <section class="panel active" id="panel-tabs">
+      <div class="search-row">
+        <input type="search" id="tabsSearch" class="input" placeholder="Filter open tabs across devices..." />
+      </div>
+      <div id="tabsContainer" class="list-container">
+        <div class="empty-state">Loading synced tabs...</div>
+      </div>
+    </section>
+
+    <!-- EXTENSIONS PANEL -->
+    <section class="panel" id="panel-extensions">
+      <div id="extensionsContainer" class="list-container">
+        <div class="empty-state">Loading synced extensions...</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS PANEL -->
+    <section class="panel" id="panel-settings">
+      <form id="settingsForm" class="settings-form">
+        <label class="field">
+          <span class="field-label">Sync Server URL</span>
+          <input type="url" id="serverUrl" class="input" placeholder="https://sync.gami.ovh" required />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Bearer Token</span>
+          <div class="input-group">
+            <input type="password" id="token" class="input" placeholder="HELIUM_SYNC_TOKEN" required />
+            <button type="button" id="toggleTokenBtn" class="btn-secondary btn-sm">Show</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Device Name</span>
+          <input type="text" id="deviceName" class="input" placeholder="e.g. laptop or gamipc" pattern="[a-zA-Z0-9._-]{1,64}" required />
+        </label>
+
+        <div class="form-actions">
+          <button type="button" id="testBtn" class="btn-secondary">Test Connection</button>
+          <button type="submit" id="saveBtn" class="btn-primary">Save &amp; Sync</button>
+        </div>
+
+        <div id="settingsFeedback" class="feedback hidden"></div>
+      </form>
+
+      <div class="meta-card" id="syncMeta">
+        <div class="meta-row">
+          <span class="meta-label">Last Sync</span>
+          <span class="meta-value" id="metaLastSync">Never</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Bookmarks Rev</span>
+          <span class="meta-value" id="metaBookmarkRev">0</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Status</span>
+          <span class="meta-value" id="metaStatus">Idle</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

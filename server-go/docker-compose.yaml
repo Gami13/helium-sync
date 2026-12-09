@@ -1,0 +1,12 @@
+services:
+  helium-sync:
+    build: .
+    image: helium-sync:go
+    container_name: helium-sync
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - /etc/localtime:/etc/localtime:ro
