@@ -1,0 +1,61 @@
+name: Release Extension
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        working-directory: extension
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        working-directory: extension
+        run: bun run typecheck
+
+      - name: Build extension
+        working-directory: extension
+        run: bun run build
+
+      - name: Package extension zip
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          mkdir -p dist/helium-sync-extension
+          cp extension/manifest.json extension/background.js extension/popup.html extension/popup.css extension/popup.js dist/helium-sync-extension/
+          cp -r extension/icons dist/helium-sync-extension/
+          (cd dist/helium-sync-extension && zip -r "../helium-sync-extension-${TAG}.zip" .)
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/helium-sync-extension-${TAG}.zip" --clobber
+          else
+            gh release create "$TAG" "dist/helium-sync-extension-${TAG}.zip" \
+              --title "Helium Sync ${TAG}" \
+              --generate-notes
+          fi
